@@ -32,3 +32,7 @@ Documentación: https://docs.streamlit.io/deploy/streamlit-community-cloud/deplo
 Cambia el contenido de `index.html` y sube los cambios a GitHub. Streamlit detectará la actualización. El HTML también funciona abriéndolo directamente en un navegador: no requiere JavaScript, servidores ni dependencias externas.
 
 Antes de publicar, revisa el contenido y la configuración de acceso. Una aplicación pública permite que cualquier persona con el enlace vea los datos publicados.
+
+## LinkedIn y descarga en PDF
+
+El enlace de LinkedIn apunta al perfil de Xabi. Para actualizarlo, reemplaza su URL en `index.html`. La descarga pública está en `static/CV_Xabi_Lastra_Publico.pdf` y no incluye teléfono. Para sustituirla, guarda el PDF público nuevo con el mismo nombre. Mantén activado `enableStaticServing=true` en la configuración de Streamlit. En Streamlit Cloud, la configuración se coloca en `.streamlit/config.toml` en la raíz del repositorio.
