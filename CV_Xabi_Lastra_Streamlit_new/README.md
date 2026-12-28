@@ -1,42 +1,34 @@
-# CV web · Xabi Lastra Vázquez
+# CV web · Acceso mediante enlace
 
-Versión web adaptable a móviles y ordenadores, lista para Streamlit Community Cloud. Incluye la fotografía facilitada por Xabi, el correo y la localidad. No contiene el número de teléfono. La fuente Montserrat está incrustada para que la web funcione sin depender de un servicio de tipografías externo.
+CV de Xabi Lastra Vázquez. La página mantiene su diseño turquesa y crema y muestra dos descargas PDF nativas en la cabecera, junto con los iconos de correo y LinkedIn. En contacto solo aparecen los dos iconos. Ambos PDF conservan los colores turquesa y blanco. El número profesional aparece únicamente en el CV descargable; no se muestra en el HTML ni en la carta. Quienes descarguen el CV podrán verlo y compartir el archivo.
 
-## Ejecutar en local
+## Importante: privacidad y despliegue
 
-1. Abre esta carpeta con VS Code.
-2. En la terminal:
-   ```bash
-   python -m venv .venv
-   # Windows (PowerShell)
-   .venv\Scripts\Activate.ps1
-   # Linux/macOS (en lugar del comando de Windows)
-   source .venv/bin/activate
-   pip install -r requirements.txt
-   streamlit run app.py
+1. Cambia la visibilidad del repositorio GitHub a **Private**, antes de subir esta revisión. La aplicación pública de Streamlit puede conectarse a un repositorio privado; si es necesario, autoriza ese acceso en Streamlit.
+2. En Streamlit, abre la aplicación > Settings > Sharing y deja la aplicación pública. Su página sin el enlace completo será genérica, sin el contenido personal.
+3. En Settings > Secrets, crea la variable `ACCESS_TOKEN` con una clave aleatoria de al menos 32 caracteres; **no la guardes en el repositorio**.
+   Ejemplo de formato, NO uses esta clave de ejemplo:
+   ```toml
+   ACCESS_TOKEN = "TU_CLAVE_ALEATORIA_PRIVADA_DE_AL_MENOS_32_CARACTERES"
    ```
-3. Abre la dirección local indicada en la terminal.
+4. Actualiza el código del repositorio en la carpeta que ya usa Streamlit, manteniendo el nombre `CV_Xabi_Lastra_Streamlit_new`.
+5. **Elimina la antigua carpeta `CV_Xabi_Lastra_Streamlit_new/static` del repositorio.** Los PDF de la revisión actual están en `documents/` y la app solo los registra como descargas tras validar la clave.
+6. La configuración raíz `.streamlit/config.toml` debe incluir `[server]` con `enableStaticServing = false`. Si no existe esa configuración, Streamlit desactiva los archivos estáticos por defecto. La aplicación deniega el acceso si la configuración estática sigue activa.
+7. Reinicia la aplicación si Streamlit lo requiere. Comprueba en una ventana de incógnito que la URL base no revela información, y que el enlace con clave sí abre el CV y permite descargar los dos PDF.
 
-## Publicar en Streamlit Community Cloud
+El enlace de acceso tiene el formato:
+`https://cv-xabi-lastra.streamlit.app/?acceso=TU_CLAVE_ALEATORIA`
 
-1. Crea un repositorio nuevo en GitHub. Por ejemplo, con nombre `cv-xabi-lastra`.
-2. Sube **el contenido de esta carpeta** al repositorio, incluyendo `app.py`, `index.html`, `requirements.txt` y la carpeta `.streamlit`. No subas el ZIP sin extraer.
-3. Entra en [Streamlit Community Cloud](https://share.streamlit.io/) e inicia sesión.
-4. Selecciona **Create app**, indica que ya tienes una app, elige el repositorio, la rama (normalmente `main`) y como archivo principal `app.py`.
-5. Si está disponible, elige un subdominio como `cv-xabi-lastra` y despliega. Streamlit mostrará la URL real asignada.
+Solo comparte el enlace completo con quienes quieras que lo vean. Es un acceso por clave compartida, no identificación individual. El enlace se puede reenviar, y cambiar la clave no elimina copias o documentos ya descargados. La página pública sin clave puede indexarse; no se renderizan datos personales en la página de acceso.
 
-Documentación: https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy
+## Ejecutar localmente
 
-## Editar el CV web
+En la carpeta de la aplicación:
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-Cambia el contenido de `index.html` y sube los cambios a GitHub. Streamlit detectará la actualización. El HTML también funciona abriéndolo directamente en un navegador: no requiere JavaScript, servidores ni dependencias externas.
+Para probar localmente, crea `.streamlit/secrets.toml` (gitignored) con el token elegido y accede a `http://localhost:8501/?acceso=TU_CLAVE`. La vista protegida de Streamlit es la única que se debe publicar. El archivo `index.html` es la plantilla y permite previsualizar localmente el diseño con los PDF de la carpeta `documents`. No lo publiques independientemente.
 
-Antes de publicar, revisa el contenido y la configuración de acceso. Una aplicación pública permite que cualquier persona con el enlace vea los datos publicados.
-
-## LinkedIn y descarga en PDF
-
-El enlace de LinkedIn apunta al perfil de Xabi. Para actualizarlo, reemplaza su URL en `index.html`. La descarga pública está en `static/CV_Xabi_Lastra_Publico.pdf` y no incluye teléfono. Para sustituirla, guarda el PDF público nuevo con el mismo nombre. Mantén activado `enableStaticServing=true` en la configuración de Streamlit. En Streamlit Cloud, la configuración se coloca en `.streamlit/config.toml` en la raíz del repositorio.
-
-## Carta de presentación
-
-La web conserva el fondo crema. Junto al CV, la carta de presentación está disponible en PDF con dos accesos: en la cabecera y en contacto. Los archivos públicos están en `static/`. Los dos botones nativos también funcionan si no se ha subido la configuración de archivos estáticos.
+Montserrat está incrustada con licencia OFL; consulta FONT_LICENSE.txt.
