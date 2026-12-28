@@ -1,49 +1,15 @@
-"""CV web con acceso por enlace y descargas nativas. streamlit run app.py."""
+"""CV web público con descargas nativas. streamlit run app.py."""
 from pathlib import Path
-import hmac
 import re
 import streamlit as st
 
-# Generic metadata so the unauthenticated page doesn't advertise personal info.
 st.set_page_config(
-    page_title="Perfil profesional | Acceso por enlace",
+    page_title="Xabi Lastra Vázquez | CV profesional",
     page_icon="💼",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
 
-# Fail closed: never render personal data or register download widgets without
-# a valid bearer token from Streamlit Secrets. The key is NOT stored in GitHub.
-try:
-    expected = st.secrets.get("ACCESS_TOKEN", "")
-except Exception:
-    expected = ""
-provided = st.query_params.get("acceso", "")
-valid = (
-    isinstance(expected, str)
-    and isinstance(provided, str)
-    and 32 <= len(expected) <= 256
-    and len(provided) == len(expected)
-    and hmac.compare_digest(expected.encode("utf-8"), provided.encode("utf-8"))
-)
-if not valid or st.get_option("server.enableStaticServing"):
-    st.html("""
-    <style>
-    [data-testid="stAppViewContainer"]{background:#fff8ec;color:#173b39}
-    [data-testid="stMainBlockContainer"]{max-width:760px;padding-top:12vh}
-    [data-testid="stToolbar"]{display:none}
-    .access-card{background:white;border:1px solid #c7ddd4;border-radius:18px;padding:36px 30px}
-    .access-card h1{color:#075c5d;font-size:clamp(25px,4vw,34px);line-height:1.15;margin:0 0 16px}
-    .access-card p{color:#466260;font-size:16px;line-height:1.6;margin:0}
-    </style>
-    <div class="access-card">
-      <h1>Perfil profesional</h1>
-      <p>Esta página requiere el enlace completo de acceso. Utiliza el enlace que has recibido.</p>
-    </div>
-    """)
-    st.stop()
-
-# Personal data only loaded after access verification.
 root = Path(__file__).parent
 html = (root / "index.html").read_text(encoding="utf-8")
 page_css = re.search(r"<style>(.*?)</style>", html, flags=re.DOTALL).group(1)
@@ -113,7 +79,7 @@ with st.container(key="cv_banner", gap="small"):
                     on_click="ignore",
                     icon=":material/download:",
                 )
-            # Reuse the two icon links from the authorized contact panel.
+            # Reuse the two icon links from the contact panel.
             # The HTML preview has its own relative download buttons, which are
             # intentionally excluded from the Streamlit render.
             main = part("MAIN")
