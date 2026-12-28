@@ -36,3 +36,7 @@ Antes de publicar, revisa el contenido y la configuración de acceso. Una aplica
 ## LinkedIn y descarga en PDF
 
 El enlace de LinkedIn apunta al perfil de Xabi. Para actualizarlo, reemplaza su URL en `index.html`. La descarga pública está en `static/CV_Xabi_Lastra_Publico.pdf` y no incluye teléfono. Para sustituirla, guarda el PDF público nuevo con el mismo nombre. Mantén activado `enableStaticServing=true` en la configuración de Streamlit. En Streamlit Cloud, la configuración se coloca en `.streamlit/config.toml` en la raíz del repositorio.
+
+## Carta de presentación
+
+La web conserva el fondo crema. Junto al CV, la carta de presentación está disponible en PDF con dos accesos: en la cabecera y en contacto. Los archivos públicos están en `static/`. Los dos botones nativos también funcionan si no se ha subido la configuración de archivos estáticos.
